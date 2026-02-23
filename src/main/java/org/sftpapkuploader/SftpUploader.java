@@ -18,7 +18,6 @@ public class SftpUploader {
 
         File localFile = new File(localFilePath);
         String fileName = localFile.getName();
-
         try {
             session = jsch.getSession(
                     server.getUserName(),

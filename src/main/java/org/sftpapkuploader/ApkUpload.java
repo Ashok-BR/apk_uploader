@@ -13,13 +13,13 @@ public class ApkUpload {
     List<Server> mepdcl = new ArrayList<>();
 
     public static void uploadApk(ApkUpload apkUpload) {
-        apkUpload.initializeServer();
+        apkUpload.initializeServers();
         String localPath = "D:\\SFTP\\ieasybillcesc130.apk";
         String remotePath = "/OCRIMAGES/13.3";
         SftpUploader sftpUploader = new SftpUploader();
         FtpsUploader ftpUploader = new FtpsUploader();
 
-        for (Server server: apkUpload.bescomTrm) {
+        for (Server server: apkUpload.bescSit) {
             try {
                 if (server.getServerType().equalsIgnoreCase("SFTP")) {
                     sftpUploader.upload(server,localPath,remotePath);
@@ -31,7 +31,7 @@ public class ApkUpload {
             }
         }
     }
-    public void initializeServer() {
+    public void initializeServers() {
         bescomTrm.addAll(Arrays.asList(new Server("49.204.95.17", "FTPS", "Ftps@2025##@@", 990, "FTPS"),
                 new Server("106.51.74.162", "FTPS", "Ftps@2025##@@", 990, "FTPS"),
                 new Server("182.79.65.206", "FTPS", "Ftps@2025##@@", 990, "FTPS"),
